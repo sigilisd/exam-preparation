@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <style>
+        .card {
+            height: 150px;
+            width: 150px;
+        }
+    </style>
+    <body>
+        <div class=''>
+            {% for obj in objects %}
+            <div class="'card">
+                {{ obj.name }} - {{ obj.type }} - {{ obj.year }} - {{ obj.price }} - {{ obj.color }} - {{ obj.in_stock }} - {{ obj.manufacturer }}
+            </div>
+            {% endfor %}
+        </div>
+    </body>
+</html>
