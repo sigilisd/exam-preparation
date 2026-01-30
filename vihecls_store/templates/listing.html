@@ -10,12 +10,47 @@
         }
     </style>
     <body>
-        <div class=''>
-            {% for obj in objects %}
-            <div class="'card">
-                {{ obj.name }} - {{ obj.type }} - {{ obj.year }} - {{ obj.price }} - {{ obj.color }} - {{ obj.in_stock }} - {{ obj.manufacturer }}
-            </div>
-            {% endfor %}
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="{{ form.name.id_for_label }}">
+                {{form.name.label}}
+              </label>
+              {{ form.name }}
+          
+              <label for="{{ form.type.id_for_label }}">
+                {{form.type.label}}
+              </label>
+              {{ form.type }}
+              
+              <label for="{{ form.year.id_for_label }}">
+                {{form.year.label}}
+              </label>
+              {{ form.year }}
+          
+              <label for="{{ form.price.id_for_label }}">
+                {{form.price.label}}
+              </label>
+              {{ form.price }}
+
+              <label for="{{ form.color.id_for_label }}">
+                {{form.color.label}}
+              </label>
+              {{ form.color }}
+          
+              {{ form.in_stock }} # при чекбоксе инпут всегда перед лейбл
+
+              <label for="{{ form.in_stock.id_for_label }}">
+                {{form.in_stock.label}}
+              </label>
+
+              <label for="{{ form.manufacturer.id_for_label }}">
+                {{form.manufacturer.label}}
+              </label>
+              {{ form.manufacturer }}
+
+              <button type="submit">Create</button>
+        </form>
         </div>
     </body>
 </html>

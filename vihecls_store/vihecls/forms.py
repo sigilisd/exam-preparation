@@ -50,10 +50,10 @@ class BoatForm(forms.ModelForm):
         widgets = {
             'name': forms.TextInput(),
             'type': forms.Select,
-            'year': forms.DateInput(),
+            'year': forms.NumberInput(),
             'price': forms.NumberInput(),
             'color': forms.TextInput(),
-            'in_stock': forms.TextInput(),
+            'in_stock': forms.CheckboxInput(),
             'manufacturer': forms.Select
         }
 
