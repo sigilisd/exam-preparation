@@ -16,7 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from vihecls import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('create/', views.create_boat, name='create_boat'),
 ]

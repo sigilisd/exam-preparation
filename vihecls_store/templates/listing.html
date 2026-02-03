@@ -4,51 +4,105 @@
 
     </head>
     <style>
-        .card {
-            height: 150px;
-            width: 150px;
-        }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+      }
+    
+      .form-container {
+        max-width: 400px;
+        margin: 40px auto;
+        padding: 50px;
+        background: #fff;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+      }
+    
+      .form-group {
+        margin-bottom: 12px;
+      }
+      
+      label {
+        display: block;
+        margin-bottom: 8px; /* Отступ между лейблом и инпутом */
+    }
+    
+    input, select {
+        width: 100%;
+        padding: 10px;
+    }
+    
+      button {
+        margin-top: 10px;
+        padding: 8px 14px;
+        font-size: 14px;
+        border: none;
+        border-radius: 4px;
+        background: #b969df;
+        color: #fff;
+        cursor: pointer;
+      }
+    
+      button:hover {
+        background: #593b72;
+      }
+
+      input, select, textarea {
+    width: 100% !important;  /* !important перебивает стандартные стили */
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* чтобы padding не ломал ширину */
+    }
     </style>
     <body>
+      <div class="form-container">
         <form method="post">
             {% csrf_token %}
-
+            <div class="form-group">
             <label for="{{ form.name.id_for_label }}">
                 {{form.name.label}}
               </label>
               {{ form.name }}
-          
+            </div>
+            <div class="form-group">
               <label for="{{ form.type.id_for_label }}">
                 {{form.type.label}}
               </label>
               {{ form.type }}
-              
+            </div>
+            <div class="form-group">
               <label for="{{ form.year.id_for_label }}">
                 {{form.year.label}}
               </label>
               {{ form.year }}
-          
+            </div>
+            <div class="form-group">
               <label for="{{ form.price.id_for_label }}">
                 {{form.price.label}}
               </label>
               {{ form.price }}
-
+            </div>
+            <div class="form-group">
               <label for="{{ form.color.id_for_label }}">
                 {{form.color.label}}
               </label>
               {{ form.color }}
-          
-              {{ form.in_stock }} # при чекбоксе инпут всегда перед лейбл
-
-              <label for="{{ form.in_stock.id_for_label }}">
-                {{form.in_stock.label}}
-              </label>
-
+            </div>
+            <div class="form-group">
+              {{ form.in_stock }}
+              <label for="{{ form.in_stock.id_for_label }}"> 
+                {{form.in_stock.label}} 
+              </label> 
+            </div>
+            <div class="form-group">
               <label for="{{ form.manufacturer.id_for_label }}">
                 {{form.manufacturer.label}}
               </label>
               {{ form.manufacturer }}
-
+              <br>
               <button type="submit">Create</button>
         </form>
         </div>

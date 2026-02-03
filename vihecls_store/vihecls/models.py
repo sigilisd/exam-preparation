@@ -34,7 +34,7 @@ class Boat(models.Model):
     type = models.ForeignKey('Type', on_delete=models.CASCADE, related_name='boats')
     # Год/дата выпуска (сейчас хранится как DateTimeField; при желании можно заменить на IntegerField)
     year = models.DateTimeField()
-    price = models.DecimalField(max_digits=10)
+    price = models.DecimalField(max_digits=10, decimal_places=0)
     color = models.CharField(max_length=50, default='белый')
     # Есть ли товар на складе/в наличии
     in_stock = models.BooleanField(default=True)

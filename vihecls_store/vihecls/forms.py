@@ -62,7 +62,7 @@ class ManufacturerForm(forms.ModelForm):
     class Meta:
         model = Manufacturer
         fields = [
-            'name', ' country'
+            'name', 'country'
         ]
         widgets = {
             'name': forms.TextInput(),
@@ -74,11 +74,10 @@ class OrderForm(forms.ModelForm):
     class Meta:
         model = Order
         fields = [
-            'user', 'order_date', 'status'
+            'user', 'status'
         ]
         widgets = {
             'user': forms.Select,
-            'order_date': forms.DateTimeInput(),
             'status': forms.Select
         }
 
