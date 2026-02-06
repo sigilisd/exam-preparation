@@ -35,7 +35,7 @@ class Boat(models.Model):
     # Год/дата выпуска (сейчас хранится как DateTimeField; при желании можно заменить на IntegerField)
     year = models.DateTimeField()
     price = models.DecimalField(max_digits=10, decimal_places=0)
-    color = models.CharField(max_length=50, default='белый')
+    color = models.CharField(max_length=50, default='white')
     # Есть ли товар на складе/в наличии
     in_stock = models.BooleanField(default=True)
     # Производитель лодки

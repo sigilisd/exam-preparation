@@ -1,110 +1,138 @@
 <!DOCTYPE html>
 <html>
-    <head>
-
-    </head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <title>Create boat</title>
     <style>
       body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #f5f5f5;
+        background-color: #CFECF5;
       }
-    
       .form-container {
-        max-width: 400px;
-        margin: 40px auto;
-        padding: 50px;
-        background: #fff;
-        border-radius: 8px;
-        border: 1px solid #ddd;
-      }
-    
-      .form-group {
-        margin-bottom: 12px;
-      }
-      
-      label {
-        display: block;
-        margin-bottom: 8px; /* Отступ между лейблом и инпутом */
-    }
-    
-    input, select {
-        width: 100%;
-        padding: 10px;
-    }
-    
-      button {
-        margin-top: 10px;
-        padding: 8px 14px;
-        font-size: 14px;
-        border: none;
-        border-radius: 4px;
-        background: #b969df;
-        color: #fff;
-        cursor: pointer;
-      }
-    
-      button:hover {
-        background: #593b72;
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: #73A5b6;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(39, 30, 38, 0.1);
+        color: #Faf8f0;
       }
 
-      input, select, textarea {
-    width: 100% !important;  /* !important перебивает стандартные стили */
-    padding: 10px;
-    font-size: 16px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    box-sizing: border-box; /* чтобы padding не ломал ширину */
-    }
+      .form-container input[type="text"],
+      .form-container input[type="number"],
+      .form-container input[type="date"],
+      .form-container select,
+      .form-container textarea {
+        display: block;
+        width: 100%;
+        margin: 0 auto;
+        padding: 8px 12px;
+        border: 1px solid #ced4da;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+
+      .form-check {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+      }
+
+      .custom-btn {
+        background-color: #CFECF5;
+        border-color: #CFECF5;
+        color: #73A5b6;
+      }
+
+      .custom-btn:hover {
+        background-color: #CFECF5;
+        border-color: #CFECF5;
+        color: #73A5b6;
+      }
     </style>
-    <body>
+  </head>
+
+  <body>
+    <div class="container">
       <div class="form-container">
+        <h2 class="text-center mb-4">Create new boat</h2>
+
         <form method="post">
-            {% csrf_token %}
-            <div class="form-group">
-            <label for="{{ form.name.id_for_label }}">
-                {{form.name.label}}
-              </label>
-              {{ form.name }}
+          {% csrf_token %}
+
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger" role="alert">
+              {{ form.non_field_errors }}
             </div>
-            <div class="form-group">
-              <label for="{{ form.type.id_for_label }}">
-                {{form.type.label}}
-              </label>
-              {{ form.type }}
-            </div>
-            <div class="form-group">
-              <label for="{{ form.year.id_for_label }}">
-                {{form.year.label}}
-              </label>
-              {{ form.year }}
-            </div>
-            <div class="form-group">
-              <label for="{{ form.price.id_for_label }}">
-                {{form.price.label}}
-              </label>
-              {{ form.price }}
-            </div>
-            <div class="form-group">
-              <label for="{{ form.color.id_for_label }}">
-                {{form.color.label}}
-              </label>
-              {{ form.color }}
-            </div>
-            <div class="form-group">
+          {% endif %}
+
+          <!-- поле - название лодки -->
+          <div class="mb-3">
+            <label for="{{ form.name.id_for_label }}" class="form-label fw-bold">
+              {{ form.name.label }}
+            </label>
+            {{ form.name }}
+          </div>
+
+          <!-- поле - тип лодки -->
+          <div class="mb-3">
+            <label for="{{ form.type.id_for_label }}" class="form-label fw-bold">
+              {{ form.type.label }}
+            </label>
+            {{ form.type }}
+          </div>
+
+          <!-- поле - год выпуска -->
+          <div class="mb-3">
+            <label for="{{ form.year.id_for_label }}" class="form-label fw-bold">
+              {{ form.year.label }}
+            </label>
+            {{ form.year }}
+          </div>
+
+          <!-- поле - цена  -->
+          <div class="mb-3">
+            <label for="{{ form.price.id_for_label }}" class="form-label fw-bold">
+              {{ form.price.label }}
+            </label>
+            {{ form.price }}
+          </div>
+
+          <!-- поле - цвет -->
+          <div class="mb-3">
+            <label for="{{ form.color.id_for_label }}" class="form-label fw-bold">
+              {{ form.color.label }}
+            </label>
+            {{ form.color }}
+          </div>
+
+          <!-- поле - есть ли в наличии -->
+          <div class="mb-3">
+            <div class="form-check">
               {{ form.in_stock }}
-              <label for="{{ form.in_stock.id_for_label }}"> 
-                {{form.in_stock.label}} 
-              </label> 
-            </div>
-            <div class="form-group">
-              <label for="{{ form.manufacturer.id_for_label }}">
-                {{form.manufacturer.label}}
+              <label
+                for="{{ form.in_stock.id_for_label }}" class="form-check-label fw-bold">
+                {{ form.in_stock.label }}
               </label>
-              {{ form.manufacturer }}
-              <br>
-              <button type="submit">Create</button>
+            </div>
+          </div>
+
+          <!-- поле - производитель -->
+          <div class="mb-3">
+            <label
+              for="{{ form.manufacturer.id_for_label }}" class="form-label fw-bold">
+              {{ form.manufacturer.label }}
+            </label>
+            {{ form.manufacturer }}
+          </div>
+
+          <!-- кнопка -->
+          <button type="submit" class="btn custom-btn mx-auto d-block w-50 fw-semibold">Create</button>
         </form>
-        </div>
-    </body>
+      </div>
+    </div>
+  </body>
 </html>
